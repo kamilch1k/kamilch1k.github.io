@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роман — уроки математики</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #192d32;
+  --muted: #4c6265;
+  --paper: #f5f5ee;
+  --green: #154a3b;
+  --line: #d4ddd5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+main { width: min(100% - 2rem, 58rem); margin: clamp(2rem, 7vw, 5rem) auto; }
+header { position: relative; overflow: hidden; padding: clamp(1.75rem, 6vw, 4rem); border-radius: 1.3rem; color: #f8fbef; background: var(--green); }
+header > * { position: relative; margin: 0; }
+header p { color: #d3e8dc; }
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 53%;
+  background-image: linear-gradient(#e9ffe329 1px, transparent 1px), linear-gradient(90deg, #e9ffe329 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(90deg, transparent, black);
+  pointer-events: none;
+}
+h1 { margin-top: .65rem; font: 500 clamp(2.75rem, 8vw, 5.1rem)/1.02 Georgia, 'Times New Roman', serif; letter-spacing: -.04em; }
+.resources { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1rem; }
+.card { display: flex; flex-direction: column; align-items: flex-start; min-height: 15rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 1.05rem; background: #fffefa; }
+h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.2; }
+.card p { margin: .7rem 0 1.4rem; color: var(--muted); }
+.card a { margin-top: auto; padding: .55rem .9rem; border-radius: .5rem; background: var(--green); color: #fff; font-weight: 650; text-decoration: none; }
+.card a:hover { background: #21624f; }
+.card a:focus-visible { outline: 2px solid #267252; outline-offset: 3px; }
+@media(max-width: 36rem) {
+  .resources { grid-template-columns: 1fr; }
+  .card { min-height: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p>Математика · Year 7–8</p>
+    <h1>Роман — уроки</h1>
+  </header>
+  <section class="resources" aria-label="Материалы">
+    <article class="card">
+      <h2>Программа занятий</h2>
+      <p>Темы Key Stage 3, план первого урока и отметки о прогрессе.</p>
+      <a href="program.html">Открыть программу →</a>
+    </article>
+    <article class="card">
+      <h2>Домашняя работа</h2>
+      <p>30 заданий на английском: отрицательные числа, квадраты и квадратные корни.</p>
+      <a href="homework.html">Решать задания →</a>
+    </article>
+  </section>
+</main>
+</body>
+</html>
