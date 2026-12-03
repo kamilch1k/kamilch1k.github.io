@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Координаты и графики функций · ДЗ № 1</title>
+  <style>*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#172334;font:16px/1.55 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:24px}header,section{background:white;border:1px solid #dce3ec;border-radius:16px;padding:24px;margin-bottom:20px}h1{font-size:32px;margin:0}h2{font-size:21px;margin:0 0 12px}p{color:#526174}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.item{border:1px solid #dce3ec;border-radius:12px;padding:16px}svg{display:block;width:100%;max-width:360px;margin:auto}label{display:block;margin:12px 0}input,select{font:inherit;border:1px solid #aab7c6;border-radius:7px;padding:9px;max-width:100%;background:white}input{width:110px}select{width:100%}button{font:inherit;background:#245bd5;color:white;border:0;border-radius:9px;padding:12px 20px;cursor:pointer}.ok{outline:2px solid #16834c}.bad{outline:2px solid #c83333}#result{font-weight:700;margin-left:12px}small{color:#536478}@media(max-width:600px){main{padding:12px}header,section{padding:16px}.grid{grid-template-columns:1fr}}
+.roman-back{color:#28556b;font-weight:650;text-decoration:none}.roman-back:hover{text-decoration:underline}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.controls #result{margin-left:0}.secondary{background:#526174}
+
+.site-navigation{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.site-navigation .roman-back{margin-bottom:0}
+.language-switch{display:inline-flex;gap:4px;padding:3px;border:1px solid #d4dde8;border-radius:8px;background:white}
+.language-switch button{font:inherit;font-weight:650;padding:2px 8px;border:0;border-radius:5px;background:transparent;color:#28556b}
+.language-switch button[aria-pressed="true"]{background:#294968;color:white}
+@media print{.site-navigation{display:none}}
+
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="site-navigation">
+      <a class="roman-back" href="./" data-text="back">← К материалам</a>
+      <div class="language-switch" role="group" aria-label="Язык">
+        <button type="button" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
+        <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+    <header>
+      <small data-text="eyebrow">МАТЕМАТИКА / ДОМАШНЯЯ РАБОТА № 1</small>
+      <h1 data-text="heading">Координаты и графики функций</h1>
+      <p data-text="instructions">Прочитай графики, запиши ответы и проверь себя.</p>
+    </header>
+    <section>
+      <h2 data-text="readGraph">1. Прочитай график функции</h2>
+      <div id="first"></div>
+      <div id="questions"></div>
+    </section>
+    <section>
+      <h2 data-text="matchEquation">2. Определи формулу по графику</h2>
+      <p data-text="selectEquation">Выбери подходящую формулу для каждой прямой.</p>
+      <div class="grid" id="graphs"></div>
+    </section>
+    <section class="controls">
+      <button type="button" id="check" data-text="check">Проверить ответы</button>
+      <button type="button" id="reset" class="secondary" data-text="reset">Сбросить</button>
+      <output id="result" aria-live="polite"></output>
+    </section>
+  </main>
+  <script>
+const copy = {
+  ru: {
+    title: 'Координаты и графики функций · ДЗ № 1',
+    back: '← К материалам',
+    language: 'Язык',
+    eyebrow: 'МАТЕМАТИКА / ДОМАШНЯЯ РАБОТА № 1',
+    heading: 'Координаты и графики функций',
+    instructions: 'Прочитай графики, запиши ответы и проверь себя.',
+    readGraph: '1. Прочитай график функции',
+    matchEquation: '2. Определи формулу по графику',
+    selectEquation: 'Выбери подходящую формулу для каждой прямой.',
+    check: 'Проверить ответы',
+    reset: 'Сбросить',
+    choose: 'Выбери',
+    formula: 'Формула',
+    chooseFormula: 'Выбери формулу',
+    yes: 'Да',
+    no: 'Нет',
+    graph: letter => 'График ' + letter,
+    graphDescription: 'Координатная плоскость с прямой',
+    questions: [
+      'Чему равен x, если y = 5?',
+      'Чему равен x, если y = −3?',
+      'При каком y график пересекает ось Y?',
+      'Принадлежит ли точка (4; 9) графику?',
+      'Принадлежит ли точка (2; 6) графику?'
+    ],
+    result: (count, total) => `Правильно: ${count} из ${total}`
+  },
+  en: {
+    title: 'Coordinates and function graphs · Homework 1',
+    back: '← Back to materials',
+    language: 'Language',
+    eyebrow: 'MATHEMATICS / HOMEWORK 1',
+    heading: 'Coordinates and function graphs',
+    instructions: 'Read the graphs, enter your answers and check your work.',
+    readGraph: '1. Read a function graph',
+    matchEquation: '2. Match each graph to its equation',
+    selectEquation: 'Choose the equation that matches each line.',
+    check: 'Check answers',
+    reset: 'Reset',
+    choose: 'Choose',
+    formula: 'Equation',
+    chooseFormula: 'Choose an equation',
+    yes: 'Yes',
+    no: 'No',
+    graph: letter => 'Graph ' + letter,
+    graphDescription: 'Coordinate plane with a straight line',
+    questions: [
+      'What is x when y = 5?',
+      'What is x when y = −3?',
+      'At what y-value does the line cross the y-axis?',
+      'Is (4, 9) on the line?',
+      'Is (2, 6) on the line?'
+    ],
+    result: (count, total) => `${count} of ${total} correct`
+  }
+};
+
+const languageKey = 'roman-lessons-language';
+let language = 'ru';
+try {
+  if (localStorage.getItem(languageKey) === 'en') language = 'en';
+} catch (error) {
+  // The page remains usable when browser storage is unavailable.
+}
+
+const languageButtons = [...document.querySelectorAll('[data-language]')];
+
+function translatePage() {
+  const translation = copy[language];
+  document.documentElement.lang = language;
+  document.title = translation.title;
+  document.querySelector('.language-switch').setAttribute('aria-label', translation.language);
+  document.querySelectorAll('[data-text]').forEach(node => {
+    node.textContent = translation[node.dataset.text];
+  });
+  languageButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.language === language));
+  });
+}
+
+languageButtons.forEach(button => button.addEventListener('click', () => {
+  language = button.dataset.language;
+  try {
+    localStorage.setItem(languageKey, language);
+  } catch (error) {
+    // Keep the selected language for this page even without storage.
+  }
+  renderLanguage();
+}));
+
+window.addEventListener('storage', event => {
+  if (event.key !== languageKey) return;
+  language = event.newValue === 'en' ? 'en' : 'ru';
+  renderLanguage();
+});
+
+const formulas = ['y = −x', 'y = 2x', 'y = x + 2', 'y = x'];
+const graphData = [
+  [1, 0, '#2563eb', 3],
+  [-1, 0, '#dc2626', 0],
+  [2, 0, '#16a34a', 1],
+  [1, 2, '#9333ea', 2]
+];
+const answers = ['2', '-2', '1', 'yes', 'no'];
+
+function graph(id, slope, intercept, colour, yLimit) {
+  const yScale = 125 / yLimit;
+  const endpoint = x => 150 - (slope * x + intercept) * yScale;
+  const yTickStep = yLimit === 10 ? 2 : 1;
+  let markup = '<svg viewBox="0 0 300 300" role="img"><defs><clipPath id="clip-' + id +
+    '"><rect x="25" y="25" width="250" height="250"/></clipPath></defs>';
+
+  for (let x = -5; x <= 5; x++) {
+    const px = 150 + x * 25;
+    markup += '<path d="M' + px + ' 25V275" stroke="#d6dce3"/>';
+    if (x) markup += '<text x="' + px + '" y="165" text-anchor="middle" font-size="11" fill="#465466">' + x + '</text>';
+  }
+
+  for (let y = -yLimit; y <= yLimit; y++) {
+    const py = 150 - y * yScale;
+    markup += '<path d="M25 ' + py + 'H275" stroke="#d6dce3"/>';
+    if (y && y % yTickStep === 0) markup += '<text x="143" y="' + (py + 4) + '" text-anchor="end" font-size="11" fill="#465466">' + y + '</text>';
+  }
+
+  markup += '<path d="M12 150H288l-6 -4m6 4l-6 4 M150 288V12l-4 6m4 -6l4 6" stroke="#172334" stroke-width="1.7" fill="none"/>' +
+    '<text x="285" y="140">x</text><text x="159" y="16">y</text><text x="137" y="165" font-size="11">0</text>';
+
+  return markup + '<path clip-path="url(#clip-' + id + ')" d="M25 ' + endpoint(-5) + 'L275 ' + endpoint(5) +
+    '" stroke="' + colour + '" stroke-width="3" fill="none"/></svg>';
+}
+
+document.querySelector('#first').innerHTML = graph('main', 2, 1, '#2563eb', 10);
+
+const questionRoot = document.querySelector('#questions');
+answers.forEach((answer, index) => {
+  const label = document.createElement('label');
+  const control = index < 3
+    ? '<input inputmode="text" autocomplete="off">'
+    : '<select style="width:110px"><option value=""></option><option value="yes"></option><option value="no"></option></select>';
+  label.innerHTML = '<span class="question-text"></span> ' + control;
+  label.lastElementChild.dataset.answer = answer;
+  questionRoot.append(label);
+});
+
+const graphRoot = document.querySelector('#graphs');
+graphData.forEach(([slope, intercept, colour, answer], index) => {
+  const article = document.createElement('article');
+  article.className = 'item';
+  article.innerHTML = '<strong></strong>' + graph('choice-' + index, slope, intercept, colour, 5) +
+    '<label><span data-text="formula"></span><select data-answer="' + answer +
+    '"><option value=""></option>' + formulas.map((formula, value) => '<option value="' + value + '">' + formula + '</option>').join('') +
+    '</select></label>';
+  graphRoot.append(article);
+});
+
+const fields = [...document.querySelectorAll('[data-answer]')];
+const result = document.querySelector('#result');
+let score = null;
+
+function renderResult() {
+  result.textContent = score === null ? '' : copy[language].result(score, fields.length);
+}
+
+function renderLanguage() {
+  translatePage();
+  const translation = copy[language];
+  const labels = questionRoot.querySelectorAll('label');
+  labels.forEach((label, index) => {
+    const question = translation.questions[index];
+    label.querySelector('.question-text').textContent = (index + 1) + '. ' + question;
+    const field = label.lastElementChild;
+    field.setAttribute('aria-label', question);
+    if (field.options) {
+      const [choose, yes, no] = field.options;
+      choose.textContent = translation.choose;
+      yes.textContent = translation.yes;
+      no.textContent = translation.no;
+    }
+  });
+  graphRoot.querySelectorAll('article').forEach((article, index) => {
+    const name = translation.graph(String.fromCharCode(65 + index));
+    article.querySelector('strong').textContent = name;
+    const select = article.querySelector('select');
+    select.options[0].textContent = translation.chooseFormula;
+    select.setAttribute('aria-label', name + ': ' + translation.formula);
+  });
+  document.querySelectorAll('svg').forEach(svg => svg.setAttribute('aria-label', translation.graphDescription));
+  renderResult();
+}
+
+document.querySelector('#check').addEventListener('click', () => {
+  score = 0;
+  fields.forEach(field => {
+    const value = field.value.trim().toLowerCase().replace(/−/g, '-');
+    const correct = value === field.dataset.answer;
+    field.classList.toggle('ok', correct);
+    field.classList.toggle('bad', !correct);
+    field.setAttribute('aria-invalid', String(!correct));
+    if (correct) score++;
+  });
+  renderResult();
+});
+
+function clearFieldFeedback(field) {
+  field.classList.remove('ok', 'bad');
+  field.removeAttribute('aria-invalid');
+  score = null;
+  renderResult();
+}
+
+fields.forEach(field => field.addEventListener('input', () => clearFieldFeedback(field)));
+document.querySelector('#reset').addEventListener('click', () => fields.forEach(field => {
+  field.value = '';
+  clearFieldFeedback(field);
+}));
+renderLanguage();
+  </script>
+</body>
+</html>
+

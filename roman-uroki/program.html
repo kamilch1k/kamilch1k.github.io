@@ -1,3 +1,693 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maths · Индивидуальная программа</title><style> *{box-sizing:border-box}body{font:15px/1.55 system-ui;color:#203044;background:#eef2f6;margin:0}main{max-width:1100px;margin:32px auto;padding:32px;background:white;border-radius:16px}h1{font-size:32px;margin:0}h2{font-size:20px;margin-top:30px}small{color:#63748a}button{font:inherit;background:#23496d;color:white;border:0;border-radius:7px;padding:9px 14px;cursor:pointer}button.secondary{background:#e7edf3;color:#23496d}nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid #dce4ec;text-align:left;vertical-align:top}th{background:#eaf0f6;font-size:13px}td:first-child{width:55px}td:last-child{width:110px}td:nth-child(3){width:34%} [contenteditable]:focus{outline:2px solid #729bc3;background:#f3f8ff}select{max-width:120px;padding:5px;border:1px solid #ccd6e0;border-radius:5px} .note{background:#f0f5fa;padding:16px;border-radius:8px}.actions button{padding:3px 8px;margin:2px;background:#e7edf3;color:#23496d}progress{width:100%;height:12px} @media print{body{background:white}main{margin:0;padding:0}nav,.actions,th:last-child,td:last-child{display:none}tr{break-inside:avoid}select{border:0}h2{break-after:avoid}}@media(max-width:700px){main{margin:0;padding:15px}td,th{padding:5px}table{font-size:12px}}.roman-back{display:inline-block;margin-bottom:14px;color:#28556b;font-weight:650;text-decoration:none}.roman-back:hover{text-decoration:underline}@media print{.roman-back{display:none}}.plan-table{overflow-x:auto}.plan-table:focus-visible{outline:2px solid #28556b}@media(max-width:550px){table{min-width:630px}}</style><main><a class="roman-back" href="./">← Роман · Уроки</a><small>INDIVIDUAL LEARNING PLAN / KEY STAGE 3</small><h1 contenteditable="true" id="title">Математика · Year 7–8</h1><p contenteditable="true" id="intro">Цель — освоить школьную программу и закрепить вычислительные навыки. Ориентир — два занятия в неделю по 60 минут.</p><nav><button onclick="add()">+ Добавить тему</button><button class="secondary" onclick="saveFile()">Скачать изменённый HTML</button><button class="secondary" onclick="print()">Печать / PDF</button><button class="secondary" onclick="resetPlan()">Сбросить изменения</button></nav><small>Нажмите на текст, чтобы изменить его. Изменения автоматически сохраняются в этом браузере. Для переноса на другой компьютер скачайте изменённый HTML.</small><h2>Методика</h2><div class="note" contenteditable="true" id="method">Умножение не является отдельным этапом программы. На первом уроке показать способы вычисления через известные произведения (7 × 6 = 5 × 6 + 2 × 6), группы и связь с делением. Далее 5–10 минут практики на каждом занятии. При необходимости разрешать таблицу умножения при изучении новой темы. Не требовать скорости до появления уверенности.</div><h2>Первый урок</h2><div contenteditable="true" id="first">10 минут — диагностика: 27 + 38; 81 − 47; 7 × 8; 36 ÷ 4; 1/2 + 1/4; 3x = 18.<br>5 минут — способы тренировки умножения.<br>20 минут — порядок действий (BIDMAS), включая скобки.<br>20 минут — практика: 3 + 4 × 2; (3 + 4) × 2; 18 ÷ 3 + 5; простые текстовые задачи.<br>5 минут — подведение итогов и домашняя практика.</div><h2>Последовательность тем</h2><p id="progressText"></p><progress id="progress" value="0" max="1"></progress><div class="plan-table" tabindex="0" role="region" aria-label="Темы программы"><table><thead><tr><th>№</th><th>Тема / English</th><th>Навыки и примеры</th><th>Уроки</th><th>Статус</th><th>Порядок</th></tr></thead><tbody id="rows"></tbody></table></div><h2>Заметки преподавателя</h2><div class="note" contenteditable="true" id="notes">После диагностики скорректировать последовательность. Если тема уже освоена, перейти к следующей. Уточнить текущий класс и учебник школы.</div><p><small>Ориентир: <a href="https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study">National Curriculum in England — Mathematics</a>. Это индивидуальный план, а не обязательная последовательность конкретной школы.</small></p></main><script>
-const defaults=[['Порядок действий / BIDMAS','Скобки, четыре операции; 3 + 4 × 2',2],['Отрицательные числа / Directed numbers','Числовая прямая; −5 + 8; −3 × 4',3],['Делители и кратные / Factors and multiples','Простые числа, HCF, LCM',2],['Дроби / Fractions','Эквивалентность, сокращение, сравнение; 6/12 = 1/2',3],['Действия с дробями / Fraction operations','Сложение, вычитание, умножение, деление',4],['Десятичные дроби / Decimals','Разряды, округление, вычисления',3],['Проценты / Percentages','Связь с дробями; 20% от 150',3],['Алгебра / Algebraic expressions','Подстановка, подобные слагаемые, раскрытие скобок',4],['Уравнения / Equations','3x + 5 = 20; неизвестное с обеих сторон',3],['Отношения / Ratio and proportion','2:3; масштаб, единичная стоимость',3],['Степени и корни / Powers and roots','3²; √49; порядок действий',2],['Геометрия / Geometry','Углы, треугольники, периметр, площадь, окружность',4],['Объём / Volume','Куб, прямоугольный параллелепипед, единицы',2],['Координаты и графики / Coordinates and graphs','Четыре четверти; y = 2x + 1',3],['Последовательности / Sequences','Правило последовательности, n-й член',2],['Статистика / Statistics','Mean, median, mode, range; диаграммы',2],['Вероятность / Probability','Шкала вероятности, простые события',2]].map(x=>[...x,'Не начато']);
-let data=defaults.map(x=>[...x]);const ids=['title','intro','method','first','notes'];const key='ks3-plan-v1';try{let s=JSON.parse(localStorage.getItem(key));if(s){data=s.data;ids.forEach(k=>document.getElementById(k).innerHTML=s.fields[k])}}catch(e){};function save(){try{localStorage.setItem(key,JSON.stringify({data,fields:Object.fromEntries(ids.map(k=>[k,document.getElementById(k).innerHTML]))}))}catch(e){}update()};function update(){let n=data.filter(x=>x[3]==='Освоено').length;progress.max=data.length||1;progress.value=n;progressText.textContent=`Освоено ${n} из ${data.length} тем · Запланировано уроков: ${data.reduce((s,x)=>s+(Number(x[2])||0),0)}`};function render(){rows.replaceChildren();data.forEach((x,i)=>{let tr=rows.insertRow();tr.insertCell().textContent=i+1;for(let j=0;j<3;j++){let c=tr.insertCell();c.contentEditable=true;c.textContent=x[j];c.oninput=()=>{x[j]=c.textContent;save()}}let s=document.createElement('select');['Не начато','В процессе','Освоено','Повторить'].forEach(v=>s.add(new Option(v,v)));s.value=x[3];s.onchange=()=>{x[3]=s.value;save()};tr.insertCell().append(s);let a=tr.insertCell();a.className='actions';[['↑',()=>move(i,-1)],['↓',()=>move(i,1)],['×',()=>{if(confirm('Удалить тему?')){data.splice(i,1);render();save()}}]].forEach(([t,f])=>{let b=document.createElement('button');b.textContent=t;b.onclick=f;a.append(b)})});update()};function move(i,d){if(i+d<0||i+d>=data.length)return;[data[i],data[i+d]]=[data[i+d],data[i]];render();save()}function add(){data.push(['Новая тема','Навыки и примеры',1,'Не начато']);render();save()}function resetPlan(){if(confirm('Сбросить все изменения?')){localStorage.removeItem(key);location.reload()}}function saveFile(){let clone=document.documentElement.cloneNode(true);clone.querySelector('#rows').innerHTML='';let sc=clone.querySelector('script');sc.textContent=sc.textContent.replace(/let data=defaults\.map\(x=>\[\.\.\.x\]\);/,()=> 'let data='+JSON.stringify(data).replace(/</g,'\\u003c')+';').replace("const key='ks3-plan-v1'","const key='ks3-export-'+location.pathname");let url=URL.createObjectURL(new Blob(['<!doctype html>'+clone.outerHTML],{type:'text/html'}));let a=document.createElement('a');a.href=url;a.download='maths_plan_edited.html';a.click();URL.revokeObjectURL(url)}ids.forEach(k=>document.getElementById(k).addEventListener('input',save));render();</script></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Программа по математике · Year 7–8</title>
+  <style>
+    :root { color-scheme: light; --ink: #192d32; --muted: #4c6265; --paper: #f5f5ee; --green: #154a3b; --line: #d4ddd5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 66rem); margin: clamp(1rem, 4vw, 3rem) auto; }
+    .top, .toolbar { display: flex; gap: .65rem; flex-wrap: wrap; align-items: center; }
+    .top { justify-content: space-between; margin: 0 0 1rem; }
+    .top a { color: var(--green); font-weight: 650; text-decoration: none; }
+    .top a:hover { text-decoration: underline; }
+    .locale { display: flex; gap: .3rem; }
+    .locale button { min-width: 2.65rem; padding: .3rem .55rem; }
+    .locale button[aria-pressed="true"] { background: var(--green); color: #fff; }
+    .hero, .panel { padding: clamp(1.15rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 1rem; background: #fffefa; margin-bottom: 1rem; }
+    h1, h2 { margin: 0 0 .65rem; line-height: 1.2; }
+    h1 { font: 500 clamp(2rem, 5vw, 3.5rem)/1.12 Georgia, 'Times New Roman', serif; }
+    h2 { font-size: clamp(1.25rem, 2.5vw, 1.55rem); }
+    p { margin: .35rem 0 .85rem; }
+    small { color: var(--muted); }
+    .editable { white-space: pre-line; }
+    [contenteditable]:focus-visible, :focus-visible { outline: 2px solid #2a745a; outline-offset: 2px; }
+    button, select, input { font: inherit; }
+    button { padding: .48rem .75rem; border: 1px solid var(--line); border-radius: .5rem; background: #ebf1e9; color: var(--green); font-weight: 650; cursor: pointer; }
+    button:hover:not(:disabled) { background: #dde9de; }
+    button:disabled { opacity: .45; cursor: default; }
+    .toolbar { margin-top: 1rem; }
+    .table-wrap { overflow-x: auto; margin-top: .5rem; }
+    table { text-align: start; border-collapse: collapse; width: 100%; min-width: 40rem; font-size: .94rem; }
+    th, td { padding: .55rem .5rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+    th { background: #edf2eb; }
+    td:nth-child(2) { min-width: 10rem; }
+    td:nth-child(3) { width: 34%; }
+    td .actions { display: flex; gap: .2rem; }
+    .actions button { padding: .18rem .4rem; }
+    select, input { border: 1px solid var(--line); border-radius: .35rem; background: #fff; color: var(--ink); }
+    select { max-width: 10.5rem; padding: .25rem; }
+    input { width: 3.5rem; padding: .25rem; }
+    progress { width: 100%; height: .75rem; accent-color: var(--green); }
+    .topic { border: 1px solid var(--line); border-radius: .6rem; margin: .55rem 0; }
+    summary { color: var(--green); font-weight: 700; cursor: pointer; padding: .65rem .8rem; }
+    .topic-content { padding: .2rem .85rem .8rem; }
+    .topic-content p { margin: 0 0 .75rem; }
+    .topic-content strong { display: block; }
+    .answer { background: #edf2eb; border-radius: .5rem; }
+    .answer p { margin: 0; padding: 0 .8rem .65rem; }
+    footer { padding: .35rem; }
+    footer a { color: var(--green); }
+    @media print {
+      body, .hero, .panel { background: #fff; }
+      main { width: 100%; margin: 0; }
+      .top, .toolbar, .edit-hint, .actions-column, .actions-cell { display: none; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; }
+      th, td { padding: .2rem; }
+      select, input { border: 0; }
+      .panel { border: 0; padding: .25rem; }
+      tr, .topic { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <nav class="top">
+    <a id="back" href="./" data-text="back"></a>
+    <div class="locale" role="group" data-label="language">
+      <button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    </div>
+  </nav>
+  <header class="hero">
+    <small data-text="eyebrow"></small>
+    <h1 id="title" class="editable" contenteditable="plaintext-only"></h1>
+    <p id="intro" class="editable" contenteditable="plaintext-only"></p>
+    <div class="toolbar">
+      <button type="button" id="add" data-text="add"></button>
+      <button type="button" id="export" data-text="export"></button>
+      <button type="button" id="print" data-text="print"></button>
+      <button type="button" id="reset" data-text="reset"></button>
+    </div>
+    <small class="edit-hint" data-text="editHint"></small>
+  </header>
+  <section class="panel">
+    <h2 data-text="methodHeading"></h2>
+    <p id="method" class="editable" contenteditable="plaintext-only"></p>
+    <h2 data-text="firstHeading"></h2>
+    <p id="first" class="editable" contenteditable="plaintext-only"></p>
+  </section>
+  <section class="panel">
+    <h2 data-text="schedule"></h2>
+    <p id="progressText" role="status"></p>
+    <progress id="progress" value="0" max="17" aria-labelledby="progressText"></progress>
+    <div class="table-wrap" tabindex="0" role="region" data-label="schedule">
+      <table>
+        <thead><tr><th scope="col">№</th><th scope="col" data-text="topic"></th><th scope="col" data-text="skills"></th><th scope="col" data-text="lessons"></th><th scope="col" data-text="status"></th><th scope="col" class="actions-column" data-text="order"></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="panel">
+    <h2 data-text="guide"></h2>
+    <p data-text="guideHint"></p>
+    <div id="guide"></div>
+  </section>
+  <section class="panel">
+    <h2 data-text="notesHeading"></h2>
+    <p id="notes" class="editable" contenteditable="plaintext-only"></p>
+  </section>
+  <footer><small><span data-text="reference"></span> <a href="https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study">National Curriculum in England — Mathematics</a></small></footer>
+</main>
+<script id="saved-plan" type="application/json"></script>
+<script>
+  const topics = [
+    {
+      id: 'bidmas', lessons: 2,
+      ru: [
+        'Порядок действий (BIDMAS)', 'Скобки, степени, четыре операции.',
+        'Сначала вычисли выражения в скобках, затем степени и корни. Умножение и деление имеют одинаковый приоритет, поэтому выполняй их слева направо. В конце выполни сложение и вычитание тоже слева направо.',
+        '3 + 4 × 2 = 3 + 8 = 11, а (3 + 4) × 2 = 7 × 2 = 14. В выражении 18 ÷ 3 × 2 сначала делим: 6 × 2 = 12.',
+        'Вычисли 20 − (3 + 2)² ÷ 5.', '15. В скобках получается 5, затем 5² = 25, 25 ÷ 5 = 5 и 20 − 5 = 15.'
+      ],
+      en: [
+        'Order of operations (BIDMAS)', 'Brackets, indices and the four operations.',
+        'Work out brackets first, then indices and roots. Multiplication and division have equal priority, so work from left to right. Finish with addition and subtraction, also from left to right.',
+        '3 + 4 × 2 = 3 + 8 = 11, while (3 + 4) × 2 = 7 × 2 = 14. In 18 ÷ 3 × 2, divide first: 6 × 2 = 12.',
+        'Work out 20 − (3 + 2)² ÷ 5.', '15. The brackets give 5, then 5² = 25, 25 ÷ 5 = 5 and 20 − 5 = 15.'
+      ]
+    },
+    {
+      id: 'negative', lessons: 3,
+      ru: [
+        'Отрицательные числа', 'Числовая прямая, сравнение и четыре операции.',
+        'На числовой прямой числа увеличиваются вправо. Чтобы прибавить положительное число, двигайся вправо, а чтобы прибавить отрицательное — влево. Вычесть число значит прибавить противоположное. При умножении или делении одинаковые знаки дают плюс, разные — минус.',
+        '−5 + 8 = 3. Число −4 − (−3) равно −4 + 3 = −1. Число (−3) × 4 равно −12, а (−12) ÷ (−3) = 4.',
+        'Вычисли −7 − (−10) и (−4) × (−5).', '3 и 20. Первое выражение равно −7 + 10, а два отрицательных множителя дают положительное произведение.'
+      ],
+      en: [
+        'Negative numbers', 'Number lines, comparisons and the four operations.',
+        'Numbers increase as you move right on a number line. Adding a positive moves right and adding a negative moves left. Subtracting a number is the same as adding its opposite. For multiplication and division, like signs give a positive and unlike signs give a negative.',
+        '−5 + 8 = 3. The calculation −4 − (−3) is −4 + 3 = −1. Also, (−3) × 4 = −12 and (−12) ÷ (−3) = 4.',
+        'Work out −7 − (−10) and (−4) × (−5).', '3 and 20. The first expression is −7 + 10. Two negative factors give a positive product.'
+      ]
+    },
+    {
+      id: 'factors', lessons: 2,
+      ru: [
+        'Делители и кратные', 'Простые числа, разложение на множители, НОД и НОК.',
+        'Делитель делит число без остатка. Кратное получается, когда число умножают на целое число. У простого числа ровно два положительных делителя: 1 и оно само. НОД — наибольший общий делитель, НОК — наименьшее положительное общее кратное.',
+        '12 = 2² × 3, а 18 = 2 × 3². Для НОД берём меньшие показатели общих простых множителей: 2 × 3 = 6. Для НОК берём наибольшие показатели: 2² × 3² = 36.',
+        'Найди НОД и НОК чисел 8 и 12.', 'НОД = 4, НОК = 24. Числа 8 и 12 делятся на 4, а 24 — первое положительное кратное обоих.'
+      ],
+      en: [
+        'Factors and multiples', 'Prime numbers, prime factorisation, HCF and LCM.',
+        'A factor divides a number exactly. A multiple is the result of multiplying the number by an integer. A prime has exactly two positive factors: 1 and itself. The HCF is the highest common factor and the LCM is the lowest positive common multiple.',
+        '12 = 2² × 3 and 18 = 2 × 3². For the HCF, take the smaller power of each shared prime: 2 × 3 = 6. For the LCM, take the greatest power of each prime: 2² × 3² = 36.',
+        'Find the HCF and LCM of 8 and 12.', 'HCF = 4, LCM = 24. Both numbers are divisible by 4, and 24 is their first positive common multiple.'
+      ]
+    },
+    {
+      id: 'fractions', lessons: 3,
+      ru: [
+        'Дроби', 'Эквивалентность, сокращение, сравнение.',
+        'Знаменатель показывает, на сколько равных частей делят целое. Числитель показывает, сколько таких частей берут. Умножение или деление числителя и знаменателя на одно и то же положительное число сохраняет значение дроби, если результат остаётся целым в числителе и знаменателе. Чтобы сравнить дроби, можно привести их к общему знаменателю.',
+        '6/12 = (6 ÷ 6)/(12 ÷ 6) = 1/2. Для сравнения 2/3 и 3/4 получаем 8/12 и 9/12, значит 3/4 больше.',
+        'Сократи 15/25 и сравни результат с 2/3.', '15/25 = 3/5. Так как 3/5 = 9/15, а 2/3 = 10/15, то 3/5 < 2/3.'
+      ],
+      en: [
+        'Fractions', 'Equivalent fractions, simplifying and comparing.',
+        'The denominator tells you how many equal parts make a whole. The numerator tells you how many parts you take. Multiplying or dividing both by the same positive number gives an equivalent fraction when the results remain whole numbers. Compare fractions by finding a common denominator.',
+        '6/12 = (6 ÷ 6)/(12 ÷ 6) = 1/2. To compare 2/3 and 3/4, write them as 8/12 and 9/12. So 3/4 is greater.',
+        'Simplify 15/25 and compare the result with 2/3.', '15/25 = 3/5. Since 3/5 = 9/15 and 2/3 = 10/15, 3/5 < 2/3.'
+      ]
+    },
+    {
+      id: 'fraction-operations', lessons: 4,
+      ru: [
+        'Действия с дробями', 'Сложение, вычитание, умножение, деление.',
+        'Для сложения и вычитания сначала приведи дроби к общему знаменателю. Затем сложи или вычти числители, сохраняя знаменатель. При умножении перемножь отдельно числители и знаменатели. При делении на ненулевую дробь умножь на обратную дробь.',
+        '1/2 + 1/3 = 3/6 + 2/6 = 5/6. Далее 3/4 − 1/2 = 3/4 − 2/4 = 1/4. Также 2/3 × 3/5 = 6/15 = 2/5, а 2/3 ÷ 4/5 = 2/3 × 5/4 = 5/6.',
+        'Вычисли 3/4 − 1/6 и 3/4 ÷ 1/2.', '7/12 и 3/2. Сначала 9/12 − 2/12, затем 3/4 × 2/1.'
+      ],
+      en: [
+        'Operations with fractions', 'Adding, subtracting, multiplying and dividing.',
+        'To add or subtract, find a common denominator, then add or subtract the numerators and keep the denominator. To multiply, multiply the numerators and the denominators separately. To divide by a non-zero fraction, multiply by its reciprocal.',
+        '1/2 + 1/3 = 3/6 + 2/6 = 5/6. Also, 3/4 − 1/2 = 3/4 − 2/4 = 1/4, 2/3 × 3/5 = 6/15 = 2/5, and 2/3 ÷ 4/5 = 2/3 × 5/4 = 5/6.',
+        'Work out 3/4 − 1/6 and 3/4 ÷ 1/2.', '7/12 and 3/2. The calculations are 9/12 − 2/12 and 3/4 × 2/1.'
+      ]
+    },
+    {
+      id: 'decimals', lessons: 3,
+      ru: [
+        'Десятичные дроби', 'Разряды, округление и вычисления.',
+        'Первая цифра после запятой — десятые, вторая — сотые, третья — тысячные. При сложении и вычитании запиши запятые друг под другом. При умножении на 10 цифры переходят на один разряд влево, а при делении на 10 — вправо. Для округления посмотри на первую отбрасываемую цифру: 5 и больше увеличивают предыдущий разряд на единицу, 0–4 оставляют его прежним.',
+        '2,35 + 0,7 = 2,35 + 0,70 = 3,05. Число 3,476 до сотых округляется до 3,48, потому что в разряде тысячных стоит 6.',
+        'Вычисли 4,8 − 0,36 и округли ответ до десятых.', '4,44, до десятых — 4,4. Цифра сотых равна 4, поэтому десятые не меняются.'
+      ],
+      en: [
+        'Decimals', 'Place value, rounding and calculations.',
+        'The first digit after the decimal point is tenths, the second is hundredths, and the third is thousandths. Line up decimal points when adding or subtracting. Multiplying by 10 shifts every digit one place to the left, and dividing by 10 shifts it one place to the right. To round, look at the first digit you are dropping. If it is 5 or greater, round up.',
+        '2.35 + 0.7 = 2.35 + 0.70 = 3.05. To two decimal places, 3.476 rounds to 3.48 because the thousandths digit is 6.',
+        'Work out 4.8 − 0.36 and round the answer to one decimal place.', '4.44, which rounds to 4.4. The hundredths digit is 4, so the tenths digit stays the same.'
+      ]
+    },
+    {
+      id: 'percentages', lessons: 3,
+      ru: [
+        'Проценты', 'Дроби, проценты от числа, увеличение и уменьшение.',
+        'Один процент — одна сотая. Чтобы найти p% от числа, умножь число на p/100. Для увеличения прибавь найденную долю к исходной величине, для уменьшения — вычти.',
+        '20% от 150 = 150 × 20/100 = 30. Скидка 20% уменьшает цену 150 до 150 − 30 = 120.',
+        'Увеличь 80 на 15%.', '92. Сначала 80 × 15/100 = 12, затем 80 + 12 = 92.'
+      ],
+      en: [
+        'Percentages', 'Fractions, percentages of amounts and percentage changes.',
+        'One per cent means one hundredth. To find p% of an amount, multiply by p/100. For an increase, add that part to the starting amount. For a decrease, subtract it.',
+        '20% of 150 is 150 × 20/100 = 30. A 20% discount reduces a price of 150 to 150 − 30 = 120.',
+        'Increase 80 by 15%.', '92. First, 80 × 15/100 = 12. Then 80 + 12 = 92.'
+      ]
+    },
+    {
+      id: 'algebra', lessons: 4,
+      ru: [
+        'Алгебраические выражения', 'Подстановка, подобные слагаемые, раскрытие скобок.',
+        'Буква обозначает число. Подставить значение — заменить букву числом и вычислить. Подобные слагаемые имеют одинаковые буквенные части, поэтому можно сложить их коэффициенты. Чтобы раскрыть скобки, умножь внешний множитель на каждое слагаемое внутри.',
+        '2(x + 3) + 3x = 2x + 6 + 3x = 5x + 6. При x = 2 получаем 5 × 2 + 6 = 16.',
+        'Упрости 3(x − 2) + 2x и вычисли при x = 4.', '5x − 6, при x = 4 получается 14: 20 − 6 = 14.'
+      ],
+      en: [
+        'Algebraic expressions', 'Substitution, like terms and expanding brackets.',
+        'A letter stands for a number. To substitute, replace it with its value and calculate. Like terms have the same variable parts, so add their coefficients. To expand brackets, multiply every term inside by the factor outside.',
+        '2(x + 3) + 3x = 2x + 6 + 3x = 5x + 6. When x = 2, the value is 5 × 2 + 6 = 16.',
+        'Simplify 3(x − 2) + 2x and evaluate it when x = 4.', '5x − 6. When x = 4, it equals 14 because 20 − 6 = 14.'
+      ]
+    },
+    {
+      id: 'equations', lessons: 3,
+      ru: [
+        'Уравнения', 'Обратные операции и неизвестное с обеих сторон.',
+        'Решение уравнения — значение неизвестного, при котором обе части равны. Сохраняй равенство, выполняя одно и то же действие с обеими частями. Если неизвестное есть с двух сторон, сначала собери такие слагаемые в одной части, а числа в другой.',
+        'Из 3x + 5 = 20 после вычитания 5 получается 3x = 15. Делим обе части на 3 и находим x = 5. Из 5x + 2 = 3x + 10 после вычитания 3x и 2 получаем 2x = 8, то есть x = 4.',
+        'Реши 4x − 3 = 2x + 7 и проверь подстановкой.', 'x = 5. Из уравнения получается 2x = 10. При x = 5 обе части равны 17.'
+      ],
+      en: [
+        'Equations', 'Inverse operations and unknowns on both sides.',
+        'A solution is a value that makes both sides equal. Keep the equality true by doing the same operation to both sides. If the unknown appears on both sides, collect the variable terms on one side and the numbers on the other.',
+        'For 3x + 5 = 20, subtract 5 to get 3x = 15. Divide both sides by 3 to get x = 5. For 5x + 2 = 3x + 10, subtract 3x and 2 from both sides to get 2x = 8, so x = 4.',
+        'Solve 4x − 3 = 2x + 7 and check by substitution.', 'x = 5. The equation simplifies to 2x = 10. Substituting 5 gives 17 on both sides.'
+      ]
+    },
+    {
+      id: 'ratio', lessons: 3,
+      ru: [
+        'Отношения и пропорции', 'Деление в заданном отношении, масштаб, цена за штуку.',
+        'Отношение 2:3 показывает, что на каждые две части первой величины приходятся три части второй. Чтобы разделить сумму в данном отношении, сложи числа отношения, найди величину одной части и умножь её на нужное число частей. При прямой пропорциональности обе величины меняются в один и тот же раз. Чтобы найти цену за штуку, раздели общую стоимость на число штук.',
+        'Разделим 25 в отношении 2:3. Всего 5 частей, одна часть равна 25 ÷ 5 = 5, поэтому доли равны 10 и 15. При масштабе 1:100 длина 3 см на плане соответствует 300 см, то есть 3 м.',
+        'Четыре одинаковые тетради стоят £6. Сколько стоят шесть таких тетрадей?', '£9. Цена одной тетради составляет £6 ÷ 4 = £1,50, значит шесть стоят £1,50 × 6.'
+      ],
+      en: [
+        'Ratio and proportion', 'Sharing in a ratio, scales and unit cost.',
+        'A ratio of 2:3 means there are three parts of the second quantity for every two parts of the first. To share a total, add the ratio numbers, find the value of one part, then multiply. In direct proportion, both quantities scale by the same factor. To find unit cost, divide total cost by quantity.',
+        'To share 25 in the ratio 2:3, find 5 parts altogether. One part is 25 ÷ 5 = 5, so the shares are 10 and 15. On a 1:100 scale, 3 cm on a plan represents 300 cm or 3 m.',
+        'Four identical notebooks cost £6. What do six cost?', '£9. One notebook costs £6 ÷ 4 = £1.50, and £1.50 × 6 = £9.'
+      ]
+    },
+    {
+      id: 'powers', lessons: 2,
+      ru: [
+        'Степени и корни', 'Показатель степени, квадраты и квадратные корни.',
+        'Степень с положительным целым показателем показывает, сколько раз основание берут множителем. Квадратный корень из неотрицательного числа — неотрицательное число, квадрат которого равен исходному. По порядку действий степени выполняют до умножения.',
+        '3² = 3 × 3 = 9, а 2³ = 2 × 2 × 2 = 8. Тогда √49 = 7, потому что 7² = 49. Выражение 2 × 3² равно 2 × 9 = 18.',
+        'Вычисли 3² + √64.', '17. 3² = 9, √64 = 8, а 9 + 8 = 17.'
+      ],
+      en: [
+        'Powers and roots', 'Indices, square numbers and square roots.',
+        'A positive whole-number index tells you how many times the base appears as a factor. The square root of a non-negative number is the non-negative number whose square gives it. Evaluate powers before multiplying.',
+        '3² = 3 × 3 = 9 and 2³ = 2 × 2 × 2 = 8. Also, √49 = 7 because 7² = 49. The expression 2 × 3² equals 2 × 9 = 18.',
+        'Work out 3² + √64.', '17. 3² = 9, √64 = 8, and 9 + 8 = 17.'
+      ]
+    },
+    {
+      id: 'geometry', lessons: 4,
+      ru: [
+        'Геометрия', 'Углы, треугольники, периметр, площадь и окружность.',
+        'Сумма углов на прямой — 180°, как и сумма трёх внутренних углов треугольника. Периметр — длина границы, площадь — размер поверхности. У прямоугольника площадь равна произведению его сторон. У треугольника — половине произведения основания и высоты, перпендикулярной основанию. Длина окружности равна 2πr, площадь круга — πr².',
+        'Углы 45° и 65° дают третий угол 180° − 45° − 65° = 70°. Для треугольника с основанием 8 см и высотой 5 см площадь равна 8 × 5 ÷ 2 = 20 см².',
+        'Найди периметр и площадь прямоугольника 7 см × 4 см. Найди длину окружности с радиусом 3 см.', '22 см, 28 см² и 6π см (примерно 18,85 см).'
+      ],
+      en: [
+        'Geometry', 'Angles, triangles, perimeter, area and circles.',
+        'Angles on a straight line add to 180°, as do the three interior angles of a triangle. Perimeter is the distance around a shape, and area measures the surface inside it. A rectangle’s area is length times width. A triangle’s area is half its base times its perpendicular height. A circle has circumference 2πr and area πr².',
+        'The third angle of a triangle with angles of 45° and 65° is 180° − 45° − 65° = 70°. For a triangle of base 8 cm and height 5 cm, the area is 8 × 5 ÷ 2 = 20 cm².',
+        'Find the perimeter and area of a 7 cm × 4 cm rectangle. Find the circumference of a circle with radius 3 cm.', '22 cm, 28 cm² and 6π cm (approximately 18.85 cm).'
+      ]
+    },
+    {
+      id: 'volume', lessons: 2,
+      ru: [
+        'Объём', 'Куб, прямоугольный параллелепипед и кубические единицы.',
+        'Объём показывает, сколько пространства занимает тело. Объём прямоугольного параллелепипеда равен длине × ширине × высоте. У куба все рёбра равны, поэтому его объём равен a³. Перед вычислением приведи длины к одним единицам.',
+        'Дно коробки 6 см × 4 см вмещает 24 кубика по 1 см³ в один слой. При высоте 3 см получается 24 × 3 = 72 см³.',
+        'Найди объём параллелепипеда 5 см × 3 см × 2 см и куба с ребром 4 см.', '30 см³ и 64 см³.'
+      ],
+      en: [
+        'Volume', 'Cubes, cuboids and cubic units.',
+        'Volume measures how much space a solid takes up. The volume of a cuboid is length × width × height. A cube has equal edges, so its volume is a³. Convert lengths to the same unit before multiplying.',
+        'A box with a 6 cm × 4 cm base holds twenty-four 1 cm³ cubes in one layer. With a height of 3 cm, it holds 24 × 3 = 72 cm³.',
+        'Find the volume of a 5 cm × 3 cm × 2 cm cuboid and a cube with a 4 cm edge.', '30 cm³ and 64 cm³.'
+      ]
+    },
+    {
+      id: 'coordinates', lessons: 3,
+      ru: [
+        'Координаты и графики', 'Четыре четверти и построение прямой по точкам.',
+        'В паре (x, y) первая координата отвечает за движение по горизонтали, вторая — по вертикали. Знаки координат определяют четверть: (+, +), (−, +), (−, −), (+, −) по кругу против часовой стрелки. Для графика y = mx + b подставь несколько значений x, вычисли y, отметь точки и проведи через них прямую. В этой записи m — наклон, b — значение y при x = 0.',
+        'При x = −1, 0 и 1 формула y = 2x + 1 даёт точки (−1, −1), (0, 1) и (1, 3). При увеличении x на 1 значение y растёт на 2.',
+        'Вычисли y при x = −2 для y = x + 3 и назови четверть точки.', 'y = 1. Точка (−2, 1) лежит во второй четверти.'
+      ],
+      en: [
+        'Coordinates and graphs', 'Four quadrants and plotting a straight line.',
+        'In (x, y), x is the horizontal coordinate and y is the vertical coordinate. The signs identify the quadrant: (+, +), (−, +), (−, −), (+, −) anticlockwise. To plot y = mx + b, choose x-values, calculate the matching y-values, plot them and draw the straight line. Here m is the gradient and b is the y-value when x = 0.',
+        'For x = −1, 0 and 1, the rule y = 2x + 1 gives (−1, −1), (0, 1) and (1, 3). Each time x increases by 1, y increases by 2.',
+        'Find y when x = −2 in y = x + 3, and state the point’s quadrant.', 'y = 1. The point (−2, 1) lies in quadrant II.'
+      ]
+    },
+    {
+      id: 'sequences', lessons: 2,
+      ru: [
+        'Последовательности', 'Правило перехода и формула n-го члена.',
+        'Последовательность — упорядоченный список чисел. Если разность между соседними членами постоянна, это арифметическая последовательность. При первом члене a и разности d её n-й член равен a + (n − 1)d: от первого места до n-го нужно сделать n − 1 шаг.',
+        'Для 5, 8, 11, 14 разность равна 3. Формула даёт 5 + 3(n − 1) = 3n + 2. Десятый член равен 32.',
+        'Найди формулу n-го члена для 8, 12, 16, 20 и вычисли седьмой член.', '4n + 4. Седьмой член равен 4 × 7 + 4 = 32.'
+      ],
+      en: [
+        'Sequences', 'Term-to-term rules and the nth term.',
+        'A sequence is an ordered list of numbers. An arithmetic sequence has a constant difference between consecutive terms. With first term a and difference d, the nth term is a + (n − 1)d because it takes n − 1 steps to get from the first term to the nth.',
+        'For 5, 8, 11, 14 the difference is 3. The nth term is 5 + 3(n − 1) = 3n + 2, so the tenth term is 32.',
+        'Find the nth term of 8, 12, 16, 20 and calculate the seventh term.', '4n + 4. The seventh term is 4 × 7 + 4 = 32.'
+      ]
+    },
+    {
+      id: 'statistics', lessons: 2,
+      ru: [
+        'Статистика', 'Среднее, медиана, мода, размах и диаграммы.',
+        'Среднее арифметическое — сумма значений, делённая на их количество. Медиана — центральное число отсортированного ряда или среднее двух центральных при чётном количестве. Мода встречается чаще всего. Размах равен максимуму минус минимум. На столбчатой диаграмме сначала проверь подписи и цену деления оси.',
+        'Для 2, 3, 3, 8 среднее равно 16 ÷ 4 = 4, медиана — 3, мода — 3, размах — 8 − 2 = 6.',
+        'Найди среднее, медиану, моду и размах для 2, 4, 4, 6, 9.', 'Среднее 5, медиана 4, мода 4, размах 7.'
+      ],
+      en: [
+        'Statistics', 'Mean, median, mode, range and charts.',
+        'The mean is the sum divided by the number of values. The median is the middle of the ordered data. If there are two middle values, take their mean. The mode is the most frequent value. The range is the maximum minus the minimum. On a bar chart, check the axis labels and scale before reading the data.',
+        'For 2, 3, 3, 8 the mean is 16 ÷ 4 = 4, the median is 3, the mode is 3 and the range is 8 − 2 = 6.',
+        'Find the mean, median, mode and range of 2, 4, 4, 6, 9.', 'Mean 5, median 4, mode 4, range 7.'
+      ]
+    },
+    {
+      id: 'probability', lessons: 2,
+      ru: [
+        'Вероятность', 'Шкала от 0 до 1 и простые события.',
+        'Вероятность 0 соответствует невозможному событию, 1 — достоверному. Если все исходы равновероятны, раздели количество подходящих исходов на количество всех исходов. Вероятность противоположного события равна 1 минус вероятность исходного.',
+        'У честного шестигранного кубика три чётных результата из шести: 2, 4 и 6. Значит, вероятность чётного результата равна 3/6 = 1/2.',
+        'В мешке 2 красных и 3 синих шара. Какова вероятность достать красный шар наугад?', '2/5. Подходят два шара из пяти.'
+      ],
+      en: [
+        'Probability', 'The scale from 0 to 1 and simple events.',
+        'Probability 0 means an event is impossible and 1 means it is certain. If outcomes are equally likely, divide the number that satisfy the event by the total number of outcomes. The probability of the opposite event is 1 minus the probability of the original event.',
+        'A fair six-sided die has three even results out of six: 2, 4 and 6. The probability of rolling an even number is 3/6 = 1/2.',
+        'A bag contains 2 red and 3 blue balls. What is the probability of picking a red ball at random?', '2/5. Two of the five balls are red.'
+      ]
+    }
+  ];
+  const locale = {
+    ru: {
+      pageTitle: 'Программа по математике · Year 7–8', back: '← К материалам', language: 'Язык сайта',
+      eyebrow: 'Индивидуальная программа · Key Stage 3',
+      title: 'Математика · Year 7–8',
+      intro: 'Цель — освоить школьную программу и закрепить вычислительные навыки. Ориентир — два занятия в неделю по 60 минут.',
+      add: '+ Добавить тему', export: 'Скачать HTML', print: 'Печать / PDF', reset: 'Сбросить изменения',
+      editHint: 'Текст программы, количество уроков и статусы можно изменить. Правки сохраняются в этом браузере. Чтобы перенести их, скачай HTML.',
+      methodHeading: 'Методика',
+      method: 'На первом уроке разберём умножение через известные произведения, группы и связь с делением. Например, 7 × 6 = 5 × 6 + 2 × 6. Затем будем практиковать умножение по 5–10 минут на каждом занятии по основной теме. При изучении новой темы можно пользоваться таблицей умножения.',
+      firstHeading: 'Первый урок',
+      first: '10 минут — диагностика. Примеры включают 27 + 38, 81 − 47, 7 × 8, 36 ÷ 4, 1/2 + 1/4 и 3x = 18.\n5 минут — способы тренировки умножения.\n20 минут — порядок действий, включая скобки.\n20 минут — практика. Примеры включают 3 + 4 × 2, (3 + 4) × 2, 18 ÷ 3 + 5 и простые текстовые задачи.\n5 минут — итоги и домашняя практика.',
+      schedule: 'Последовательность тем', topic: 'Тема', skills: 'Навыки', lessons: 'Уроки', status: 'Статус', order: 'Порядок',
+      guide: 'Объяснения по темам', guideHint: 'Открой тему, разбери пример и попробуй решить задачу самостоятельно.',
+      explanation: 'Объяснение', example: 'Пример с решением', check: 'Проверь себя', answer: 'Показать ответ',
+      notesHeading: 'Заметки преподавателя',
+      notes: 'После диагностики скорректировать последовательность. Если тема уже освоена, перейти к следующей. Уточнить текущий класс и учебник школы.',
+      reference: 'Основа программы', addName: 'Новая тема', addSkills: 'Навыки и примеры',
+      up: 'Поднять тему', down: 'Опустить тему', remove: 'Удалить тему', confirmRemove: 'Удалить эту тему из плана?',
+      confirmReset: 'Сбросить изменения программы в обоих языках?',
+      states: { new: 'Не начато', active: 'В процессе', done: 'Освоено', revisit: 'Повторить' },
+      progress: (done, total, lessons) => 'Освоено ' + done + ' из ' + total + ' тем · Запланировано уроков: ' + lessons
+    },
+    en: {
+      pageTitle: 'Maths programme · Year 7–8', back: '← Back to materials', language: 'Site language',
+      eyebrow: 'Individual learning plan · Key Stage 3',
+      title: 'Mathematics · Year 7–8',
+      intro: 'The goal is to cover the school curriculum and build confidence with calculations. The plan is for two 60-minute lessons each week.',
+      add: '+ Add topic', export: 'Download HTML', print: 'Print / PDF', reset: 'Reset changes',
+      editHint: 'You can edit the plan, lesson counts and topic statuses. Edits are saved in this browser. Download the HTML to move them to another device.',
+      methodHeading: 'Teaching approach',
+      method: 'In the first lesson, practise using known multiplication facts, groups and the link to division. For example, 7 × 6 = 5 × 6 + 2 × 6. After that, spend 5–10 minutes practising multiplication alongside the main topic. Use a times table when learning something new if needed.',
+      firstHeading: 'First lesson',
+      first: '10 minutes — assess current skills with 27 + 38, 81 − 47, 7 × 8, 36 ÷ 4, 1/2 + 1/4 and 3x = 18.\n5 minutes — ways to practise multiplication.\n20 minutes — order of operations, including brackets.\n20 minutes — practise 3 + 4 × 2, (3 + 4) × 2, 18 ÷ 3 + 5 and simple word problems.\n5 minutes — review and homework.',
+      schedule: 'Topic sequence', topic: 'Topic', skills: 'Skills', lessons: 'Lessons', status: 'Status', order: 'Order',
+      guide: 'Topic explanations', guideHint: 'Open a topic, read the worked example, then try the practice question.',
+      explanation: 'Explanation', example: 'Worked example', check: 'Check yourself', answer: 'Show answer',
+      notesHeading: 'Teacher notes',
+      notes: 'Adjust the sequence after the initial assessment. Move on when the student knows a topic. Check the current year group and school textbook.',
+      reference: 'Curriculum reference', addName: 'New topic', addSkills: 'Skills and examples',
+      up: 'Move topic up', down: 'Move topic down', remove: 'Remove topic', confirmRemove: 'Remove this topic from the plan?',
+      confirmReset: 'Reset programme edits in both languages?',
+      states: { new: 'Not started', active: 'In progress', done: 'Mastered', revisit: 'Review' },
+      progress: (done, total, lessons) => done + ' of ' + total + ' topics mastered · ' + lessons + ' planned lessons'
+    }
+  };
+
+  const languageKey = 'roman-lessons-language';
+  const savedPlan = document.getElementById('saved-plan');
+  const exportedState = readJson(savedPlan.textContent);
+  const planKey = exportedState ? 'roman-year7-plan-' + exportedState.exportId : 'roman-year7-plan-v2';
+  const fields = ['title', 'intro', 'method', 'first', 'notes'];
+  const topicMap = new Map(topics.map(topic => [topic.id, topic]));
+  const rows = document.getElementById('rows');
+  const progressBar = document.getElementById('progress');
+  const progressText = document.getElementById('progressText');
+  const guide = document.getElementById('guide');
+  let language = getStorage(languageKey) === 'en' ? 'en' : 'ru';
+  let state = readJson(getStorage(planKey)) || exportedState || migrateOldPlan() || defaultPlan();
+
+  function readJson(value) {
+    try { return JSON.parse(value); } catch { return null; }
+  }
+
+  function getStorage(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+
+  function setStorage(key, value) {
+    try { localStorage.setItem(key, value); } catch {}
+  }
+
+  function defaultPlan() {
+    return {
+      rows: topics.map(topic => ({ id: topic.id, lessons: topic.lessons, status: 'new', edits: {} })),
+      fields: { ru: {}, en: {} }
+    };
+  }
+
+  function migrateOldPlan() {
+    const previous = readJson(getStorage('ks3-plan-v1'));
+    if (!Array.isArray(previous?.data)) return null;
+    const knownTitles = [
+      'Порядок действий / BIDMAS', 'Отрицательные числа / Directed numbers', 'Делители и кратные / Factors and multiples',
+      'Дроби / Fractions', 'Действия с дробями / Fraction operations', 'Десятичные дроби / Decimals',
+      'Проценты / Percentages', 'Алгебра / Algebraic expressions', 'Уравнения / Equations',
+      'Отношения / Ratio and proportion', 'Степени и корни / Powers and roots', 'Геометрия / Geometry',
+      'Объём / Volume', 'Координаты и графики / Coordinates and graphs', 'Последовательности / Sequences',
+      'Статистика / Statistics', 'Вероятность / Probability'
+    ];
+    const knownDescriptions = [
+      'Скобки, четыре операции; 3 + 4 × 2', 'Числовая прямая; −5 + 8; −3 × 4', 'Простые числа, HCF, LCM',
+      'Эквивалентность, сокращение, сравнение; 6/12 = 1/2', 'Сложение, вычитание, умножение, деление',
+      'Разряды, округление, вычисления', 'Связь с дробями; 20% от 150',
+      'Подстановка, подобные слагаемые, раскрытие скобок', '3x + 5 = 20; неизвестное с обеих сторон',
+      '2:3; масштаб, единичная стоимость', '3²; √49; порядок действий', 'Углы, треугольники, периметр, площадь, окружность',
+      'Куб, прямоугольный параллелепипед, единицы', 'Четыре четверти; y = 2x + 1', 'Правило последовательности, n-й член',
+      'Mean, median, mode, range; диаграммы', 'Шкала вероятности, простые события'
+    ];
+    const oldFields = {
+      title: 'Математика · Year 7–8',
+      intro: 'Цель — освоить школьную программу и закрепить вычислительные навыки. Ориентир — два занятия в неделю по 60 минут.',
+      method: 'Умножение не является отдельным этапом программы. На первом уроке показать способы вычисления через известные произведения (7 × 6 = 5 × 6 + 2 × 6), группы и связь с делением. Далее 5–10 минут практики на каждом занятии. При необходимости разрешать таблицу умножения при изучении новой темы. Не требовать скорости до появления уверенности.',
+      first: '10 минут — диагностика: 27 + 38; 81 − 47; 7 × 8; 36 ÷ 4; 1/2 + 1/4; 3x = 18.<br>5 минут — способы тренировки умножения.<br>20 минут — порядок действий (BIDMAS), включая скобки.<br>20 минут — практика: 3 + 4 × 2; (3 + 4) × 2; 18 ÷ 3 + 5; простые текстовые задачи.<br>5 минут — подведение итогов и домашняя практика.',
+      notes: locale.ru.notes
+    };
+    const state = defaultPlan();
+    state.rows = previous.data.filter(Array.isArray).map(([name, skills, lessons, status], index) => {
+      const originalIndex = knownTitles.indexOf(name);
+      const descriptionIndex = knownDescriptions.indexOf(skills);
+      const match = originalIndex >= 0 ? originalIndex : descriptionIndex;
+      const edits = {};
+      if (name !== knownTitles[match]) edits.title = String(name ?? '');
+      if (skills !== knownDescriptions[match]) edits.skills = String(skills ?? '');
+      return {
+        id: topics[match]?.id || 'custom-' + index,
+        lessons: Math.max(0, Number(lessons) || 0),
+        status: Object.keys(locale.ru.states).find(key => locale.ru.states[key] === status) || 'new',
+        edits: { ru: edits }
+      };
+    });
+    const text = document.createElement('template');
+    for (const field of fields) {
+      const value = previous.fields?.[field];
+      if (typeof value !== 'string' || value === oldFields[field]) continue;
+      text.innerHTML = value.replace(/<br\s*\/?\s*>/gi, '\n').replace(/<\/div>/gi, '\n');
+      state.fields.ru[field] = text.content.textContent.trim();
+    }
+    return state;
+  }
+
+  function save() {
+    setStorage(planKey, JSON.stringify(state));
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const completed = state.rows.filter(row => row.status === 'done').length;
+    const lessonCount = state.rows.reduce((total, row) => total + row.lessons, 0);
+    progressBar.max = Math.max(state.rows.length, 1);
+    progressBar.value = completed;
+    progressText.textContent = locale[language].progress(completed, state.rows.length, lessonCount);
+  }
+
+  function create(tag, text) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function renderRows() {
+    const strings = locale[language];
+    rows.replaceChildren();
+    state.rows.forEach((row, index) => {
+      const tr = rows.insertRow();
+      tr.insertCell().textContent = index + 1;
+      const defaultText = topicMap.get(row.id)?.[language] || [strings.addName, strings.addSkills];
+      const translatedEdits = row.edits[language] || {};
+      for (const [i, key] of ['title', 'skills'].entries()) {
+        const cell = tr.insertCell();
+        cell.contentEditable = 'plaintext-only';
+        cell.textContent = translatedEdits[key] ?? defaultText[i];
+        cell.oninput = () => {
+          row.edits[language] ??= {};
+          row.edits[language][key] = cell.textContent;
+          save();
+        };
+      }
+
+      const count = create('input');
+      count.type = 'number';
+      count.min = '0';
+      count.step = '1';
+      count.value = row.lessons;
+      count.setAttribute('aria-label', strings.lessons + ' · ' + defaultText[0]);
+      count.oninput = () => {
+        row.lessons = Math.max(0, Math.trunc(Number(count.value) || 0));
+        save();
+      };
+      count.onchange = () => { count.value = row.lessons; };
+      tr.insertCell().append(count);
+
+      const status = create('select');
+      status.setAttribute('aria-label', strings.status + ' · ' + defaultText[0]);
+      for (const [key, label] of Object.entries(strings.states)) status.add(new Option(label, key));
+      status.value = row.status;
+      status.onchange = () => { row.status = status.value; save(); };
+      tr.insertCell().append(status);
+
+      const actionCell = tr.insertCell();
+      const actions = create('div');
+      actions.className = 'actions';
+      actionCell.className = 'actions-cell';
+      actionCell.append(actions);
+      for (const [mark, label, disabled, change] of [
+        ['↑', strings.up, index === 0, () => move(index, -1)],
+        ['↓', strings.down, index === state.rows.length - 1, () => move(index, 1)],
+        ['×', strings.remove, false, () => {
+          if (!confirm(strings.confirmRemove)) return;
+          state.rows.splice(index, 1);
+          renderRows();
+          save();
+        }]
+      ]) {
+        const button = create('button', mark);
+        button.type = 'button';
+        button.title = label;
+        button.setAttribute('aria-label', label + ' · ' + defaultText[0]);
+        button.disabled = disabled;
+        button.onclick = change;
+        actions.append(button);
+      }
+    });
+    updateProgress();
+  }
+
+  function move(index, direction) {
+    const target = index + direction;
+    [state.rows[index], state.rows[target]] = [state.rows[target], state.rows[index]];
+    renderRows();
+    save();
+  }
+
+  function renderGuide() {
+    const strings = locale[language];
+    const openTopics = new Set([...guide.querySelectorAll('.topic[open]')].map(details => details.id));
+    const openAnswers = new Set([...guide.querySelectorAll('.answer[open]')].map(details => details.id));
+    guide.replaceChildren();
+    for (const [index, topic] of topics.entries()) {
+      const [title, , explanation, example, check, outcome] = topic[language];
+      const details = create('details');
+      details.className = 'topic';
+      details.id = topic.id;
+      details.open = openTopics.has(topic.id);
+      details.append(create('summary', (index + 1) + '. ' + title));
+      const content = create('div');
+      content.className = 'topic-content';
+      for (const [label, text] of [[strings.explanation, explanation], [strings.example, example], [strings.check, check]]) {
+        const p = create('p');
+        p.append(create('strong', label), text);
+        content.append(p);
+      }
+      const answer = create('details');
+      answer.className = 'answer';
+      answer.id = topic.id + '-answer';
+      answer.open = openAnswers.has(answer.id);
+      answer.append(create('summary', strings.answer), create('p', outcome));
+      content.append(answer);
+      details.append(content);
+      guide.append(details);
+    }
+  }
+
+  function renderLanguage() {
+    const strings = locale[language];
+    document.documentElement.lang = language;
+    document.title = strings.pageTitle;
+    for (const node of document.querySelectorAll('[data-text]')) node.textContent = strings[node.dataset.text];
+    for (const node of document.querySelectorAll('[data-label]')) node.setAttribute('aria-label', strings[node.dataset.label]);
+    for (const button of document.querySelectorAll('[data-lang]')) button.setAttribute('aria-pressed', String(button.dataset.lang === language));
+    for (const field of fields) document.getElementById(field).textContent = state.fields[language][field] ?? strings[field];
+    renderRows();
+    renderGuide();
+  }
+
+  for (const button of document.querySelectorAll('[data-lang]')) {
+    button.onclick = () => {
+      language = button.dataset.lang;
+      setStorage(languageKey, language);
+      renderLanguage();
+    };
+  }
+
+  for (const field of fields) {
+    const node = document.getElementById(field);
+    node.oninput = () => { state.fields[language][field] = node.innerText; save(); };
+  }
+
+  document.getElementById('add').onclick = () => {
+    state.rows.push({ id: 'custom-' + Date.now(), lessons: 1, status: 'new', edits: {} });
+    renderRows();
+    save();
+    rows.lastElementChild.cells[1].focus();
+  };
+  document.getElementById('reset').onclick = () => {
+    if (!confirm(locale[language].confirmReset)) return;
+    state = defaultPlan();
+    save();
+    renderLanguage();
+  };
+  document.getElementById('print').onclick = () => window.print();
+
+  let collapsedForPrint = [];
+  window.addEventListener('beforeprint', () => {
+    collapsedForPrint = [...guide.querySelectorAll('details:not([open])')];
+    collapsedForPrint.forEach(details => { details.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    collapsedForPrint.forEach(details => { details.open = false; });
+    collapsedForPrint = [];
+  });
+
+  document.getElementById('export').onclick = () => {
+    const clone = document.documentElement.cloneNode(true);
+    const embedded = { ...state, exportId: Date.now() };
+    clone.querySelector('#saved-plan').textContent = JSON.stringify(embedded).replace(/</g, '\\u003c');
+    clone.querySelector('#rows').replaceChildren();
+    clone.querySelector('#guide').replaceChildren();
+    const url = URL.createObjectURL(new Blob(['<!doctype html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' }));
+    const link = create('a');
+    link.href = url;
+    link.download = 'year7-8-programme.html';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  renderLanguage();
+</script>
+</body>
+</html>

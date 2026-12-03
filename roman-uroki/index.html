@@ -16,19 +16,31 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
 main { width: min(100% - 2rem, 58rem); margin: clamp(2rem, 7vw, 5rem) auto; }
-header { position: relative; overflow: hidden; padding: clamp(1.75rem, 6vw, 4rem); border-radius: 1.3rem; color: #f8fbef; background: var(--green); }
-header > * { position: relative; margin: 0; }
-header p { color: #d3e8dc; }
-header::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 53%;
-  background-image: linear-gradient(#e9ffe329 1px, transparent 1px), linear-gradient(90deg, #e9ffe329 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: linear-gradient(90deg, transparent, black);
-  pointer-events: none;
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem 1rem;
+  padding: .75rem clamp(1rem, 3vw, 1.5rem);
+  border-radius: .85rem;
+  color: #f8fbef;
+  background: var(--green);
 }
-h1 { margin-top: .65rem; font: 500 clamp(2.75rem, 8vw, 5.1rem)/1.02 Georgia, 'Times New Roman', serif; letter-spacing: -.04em; }
+header h1 { margin: 0; font-size: 1rem; font-weight: 650; }
+.language { display: flex; gap: .25rem; }
+.language button {
+  padding: .25rem .54rem;
+  border: 1px solid #94b6a7;
+  border-radius: .4rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.language button[aria-pressed="true"] { background: #fffefa; color: var(--green); }
+.language button:focus-visible { outline: 2px solid #fffefa; outline-offset: 2px; }
 .resources { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1rem; }
 .card { display: flex; flex-direction: column; align-items: flex-start; min-height: 15rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 1.05rem; background: #fffefa; }
 h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.2; }
@@ -38,28 +50,111 @@ h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.2; }
 .card a:focus-visible { outline: 2px solid #267252; outline-offset: 3px; }
 @media(max-width: 36rem) {
   .resources { grid-template-columns: 1fr; }
-  .card { min-height: 0; }
+}
+
+.card .assignment-list {
+  display: grid;
+  gap: .7rem;
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: .9rem 0 0;
+}
+.assignment-list li, .trainer-list li { min-width: 0; }
+.card .resource-link {
+  display: block;
+  padding: .75rem .85rem;
+  background: #edf4ed;
+  color: var(--green);
+}
+.card .resource-link:hover { background: #ddeade; }
+.resource-link small { display: block; margin-top: .15rem; color: var(--muted); font-weight: 400; }
+.trainers { grid-column: 1 / -1; }
+.trainer-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(13rem,100%),1fr));
+  gap: .7rem;
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: .9rem 0 0;
 }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <p>Математика · Year 7–8</p>
-    <h1>Роман — уроки</h1>
+    <h1 data-en="Mathematics · Year 7–8">Математика · Year 7–8</h1>
+    <div class="language" role="group" aria-label="Язык сайта">
+      <button type="button" lang="ru" aria-label="Русский" aria-pressed="true" data-language="ru">RU</button>
+      <button type="button" lang="en" aria-label="English" aria-pressed="false" data-language="en">EN</button>
+    </div>
   </header>
   <section class="resources" aria-label="Материалы">
     <article class="card">
-      <h2>Программа занятий</h2>
-      <p>Темы Key Stage 3, план первого урока и отметки о прогрессе.</p>
-      <a href="program.html">Открыть программу →</a>
+      <h2 data-en="Study plan">Программа занятий</h2>
+      <p data-en="Year 7–8 topics with explanations, worked examples and progress tracking.">Темы Year 7–8 с объяснениями, разобранными примерами и отметками о прогрессе.</p>
+      <a href="program.html" data-en="Open the study plan →">Открыть программу →</a>
     </article>
     <article class="card">
-      <h2>Домашняя работа</h2>
-      <p>30 заданий на английском: отрицательные числа, квадраты и квадратные корни.</p>
-      <a href="homework.html">Решать задания →</a>
+      <h2 data-en="Homework">Домашние задания</h2>
+      <ul class="assignment-list">
+        <li><a class="resource-link" href="homework.html">
+          <span data-en="Latest homework · Number skills">Последняя домашка · Вычисления</span>
+          <small data-en="Negative numbers, squares and square roots">Отрицательные числа, квадраты и квадратные корни</small>
+        </a></li>
+        <li><a class="resource-link" href="graph-dz-1.html">
+          <span data-en="Homework 1 · Coordinates and graphs">Домашка № 1 · Координаты и графики</span>
+          <small data-en="Read graphs and match lines to equations">Читаем графики и подбираем уравнения прямых</small>
+        </a></li>
+      </ul>
+    </article>
+    <article class="card trainers">
+      <h2 data-en="Times tables practice">Тренажёры таблицы умножения</h2>
+      <ul class="trainer-list">
+        <li><a class="resource-link" href="https://kamilch1k.github.io/math-rush/outputs/multiplication.html">
+          <span>Math Rush</span>
+          <small data-en="Practise times tables with equal groups and arrays">Таблица умножения через равные группы и ряды</small>
+        </a></li>
+        <li><a class="resource-link" href="https://kamilch1k.github.io/math-worlds/blocks/">
+          <span>Math Worlds</span>
+          <small data-en="Practise in Cube Isle. Choose the × tab.">Тренировка на Кубоострове. Выбери вкладку ×.</small>
+        </a></li>
+      </ul>
     </article>
   </section>
 </main>
+<script>
+const languageKey = 'roman-lessons-language';
+const languageButtons = document.querySelectorAll('[data-language]');
+const translations = Array.from(document.querySelectorAll('[data-en]'), element => ({
+  element,
+  ru: element.textContent,
+  en: element.dataset.en
+}));
+
+function setLanguage(language) {
+  document.documentElement.lang = language;
+  document.title = language === 'en' ? 'Roman — Maths lessons' : 'Роман — уроки математики';
+  document.querySelector('.language').setAttribute('aria-label', language === 'en' ? 'Site language' : 'Язык сайта');
+  document.querySelector('.resources').setAttribute('aria-label', language === 'en' ? 'Resources' : 'Материалы');
+  translations.forEach(({ element, ru, en }) => { element.textContent = language === 'en' ? en : ru; });
+  languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
+}
+function getLanguage() {
+  try { return localStorage.getItem(languageKey) === 'en' ? 'en' : 'ru'; }
+  catch { return 'ru'; }
+}
+languageButtons.forEach(button => button.addEventListener('click', () => {
+  const language = button.dataset.language;
+  try { localStorage.setItem(languageKey, language); } catch {}
+  setLanguage(language);
+}));
+window.addEventListener('pageshow', () => setLanguage(getLanguage()));
+window.addEventListener('storage', event => {
+  if (event.key === languageKey) setLanguage(getLanguage());
+});
+setLanguage(getLanguage());
+</script>
 </body>
 </html>
