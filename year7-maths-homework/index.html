@@ -3,7 +3,17 @@ const root = document.querySelector('#sections');
 const result = document.querySelector('#result');
 const questions = [];
 
+function celebrateCorrectAnswer(question) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !question.label.animate) return;
+  question.labelAnimation = question.label.animate([
+    { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(41, 148, 92, 0)' },
+    { transform: 'scale(1.04)', boxShadow: '0 0 0 5px rgba(41, 148, 92, 0.24)', offset: 0.35 },
+    { transform: 'scale(1)', boxShadow: '0 0 0 9px rgba(41, 148, 92, 0)' }
+  ], { duration: 620, easing: 'ease-out' });
+}
+
 function clearFeedback(question) {
+  question.labelAnimation?.cancel();
   question.label.classList.remove('correct', 'wrong');
   question.input.removeAttribute('aria-invalid');
   question.feedback.textContent = '';
@@ -18,12 +28,14 @@ function checkAnswer(question) {
 
   const isInteger = /^[+-]?\d+$/.test(value);
   const correct = isInteger && Number(value) === question.answer;
+  const newlyCorrect = correct && !question.label.classList.contains('correct');
   question.label.classList.toggle('correct', correct);
   question.label.classList.toggle('wrong', !correct);
   question.input.setAttribute('aria-invalid', String(!isInteger));
   question.feedback.textContent = isInteger
-    ? (correct ? 'Correct' : 'Incorrect')
+    ? (correct ? '✓ Correct' : 'Incorrect')
     : 'Enter a whole number';
+  if (newlyCorrect) celebrateCorrectAnswer(question);
   return { attempted: true, correct };
 }
 
